@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku Solver</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 280px;
+      padding: 20px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #e0e0e0;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .header h1 {
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      color: #888;
+    }
+    
+    .emoji {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    
+    .solve-btn {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .solve-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+    
+    .solve-btn:active {
+      transform: translateY(0);
+    }
+    
+    .solve-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      font-size: 13px;
+      text-align: center;
+      border-radius: 8px;
+      display: none;
+    }
+    
+    .status.success {
+      display: block;
+      background: rgba(72, 187, 120, 0.2);
+      color: #68d391;
+    }
+    
+    .status.error {
+      display: block;
+      background: rgba(245, 101, 101, 0.2);
+      color: #fc8181;
+    }
+    
+    .status.loading {
+      display: block;
+      background: rgba(102, 126, 234, 0.2);
+      color: #a0aec0;
+    }
+    
+    .instructions {
+      margin-top: 15px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #888;
+      line-height: 1.5;
+    }
+    
+    .instructions strong {
+      color: #a0aec0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="emoji">🧩</div>
+    <h1>Sudoku Solver</h1>
+    <p>LinkedIn Mini Sudoku</p>
+  </div>
+  
+  <button class="solve-btn" id="solveBtn">
+    ✨ Solve Puzzle
+  </button>
+  
+  <div class="status" id="status"></div>
+  
+  <div class="instructions">
+    <strong>How to use:</strong><br>
+    1. Open LinkedIn Mini Sudoku<br>
+    2. Click "Solve Puzzle" button<br>
+    3. Watch the magic happen! ✨
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
