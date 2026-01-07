@@ -6,7 +6,16 @@
 (function () {
     'use strict';
 
-    const DELAY_BETWEEN_INPUTS = 100; // ms between each cell input
+    const MIN_DELAY = 300; // minimum ms between inputs
+    const MAX_DELAY = 800; // maximum ms between inputs
+
+    function randomDelay() {
+        return Math.floor(Math.random() * (MAX_DELAY - MIN_DELAY + 1)) + MIN_DELAY;
+    }
+
+    function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
 
     /**
      * Read current puzzle state from DOM
@@ -85,18 +94,16 @@
 
                 // Select the cell
                 selectCell(cell);
-                await sleep(DELAY_BETWEEN_INPUTS);
+                await sleep(randomDelay());
 
                 // Input the number
                 inputNumber(solvedGrid[row][col]);
-                await sleep(DELAY_BETWEEN_INPUTS);
+                await sleep(randomDelay());
             }
         }
     }
 
-    function sleep(ms) {
-        return new Promise(resolve => setTimeout(resolve, ms));
-    }
+
 
     /**
      * Main solve function
